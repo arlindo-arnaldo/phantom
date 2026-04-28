@@ -1,0 +1,20 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Try to find the autoloader
+foreach ([
+    __DIR__ . '/vendor/autoload.php',
+    __DIR__ . '/../../autoload.php',
+] as $autoload) {
+    if (file_exists($autoload)) {
+        require $autoload;
+        break;
+    }
+}
+
+use Phantom\Console\Kernel as ConsoleKernel;
+
+$kernel = new ConsoleKernel();
+$kernel->run($argv);
